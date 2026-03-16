@@ -1,0 +1,20 @@
+:root {
+  --bg: #f0f2f5;
+  --topbar: #2E6847;
+  --text: #1f1f1f;
+  --label: #4a4a4a;
+  --input: #fff;
+  --focus: #2E6847;
+  --status-aberto: #D6A64C;
+  --status-concluido: #2E6847;
+  --status-em-ajuda: #C84E4E;
+  --card-bg: #fff;
+  --shadow: rgba(0, 0, 0, 0.05);
+  --radius: 12px;
+  --surface: rgba(255, 255, 255, 0.72);
+  --surface-strong: rgba(255, 255, 255, 0.9);
+  --border-soft: rgba(255, 255, 255, 0.5);
+  --spring: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-ios: cubic-bezier(0.32, 0.72, 0, 1);
+  --blur-lg: 18px;
+}

@@ -1,0 +1,66 @@
+<section data-route="user-hub" class="hidden">
+  <div class="hub-header">
+    <div>
+      <p class="section-eyebrow">Painel do usuario</p>
+      <h2>Meus Chamados</h2>
+      <p class="section-copy">Acompanhe tickets, filtre prioridades e acesse rapidamente as conversas em andamento.</p>
+    </div>
+  </div>
+
+  <div class="hub-metrics">
+    <article class="hub-metric-card metric-open-card">
+      <span class="hub-metric-icon" aria-hidden="true">📂</span>
+      <span class="hub-metric-label">Chamados Abertos</span>
+      <strong id="metric-open">0</strong>
+    </article>
+    <article class="hub-metric-card metric-progress-card">
+      <span class="hub-metric-icon" aria-hidden="true">💬</span>
+      <span class="hub-metric-label">Em Atendimento</span>
+      <strong id="metric-progress">0</strong>
+    </article>
+    <article class="hub-metric-card metric-closed-card">
+      <span class="hub-metric-icon" aria-hidden="true">✅</span>
+      <span class="hub-metric-label">Concluidos</span>
+      <strong id="metric-closed">0</strong>
+    </article>
+    <article class="hub-metric-card metric-critical-card">
+      <span class="hub-metric-icon" aria-hidden="true">⚠</span>
+      <span class="hub-metric-label">Prioridade Alta</span>
+      <strong id="metric-critical">0</strong>
+    </article>
+  </div>
+
+  <div class="hub-toolbar">
+    <div class="hub-toolbar-left">
+      <div class="tabs">
+        <button class="user-tab active" data-tab="abertos">Abertos</button>
+        <button class="user-tab" data-tab="concluidos">Concluidos</button>
+      </div>
+
+      <label class="hub-search">
+        <span>Buscar chamado</span>
+        <div class="hub-search-input">
+          <span class="hub-search-icon" aria-hidden="true">🔎</span>
+          <input id="user-ticket-search" type="search" placeholder="Buscar por ticket, descricao ou status">
+        </div>
+      </label>
+    </div>
+
+    <button id="user-hub-new" class="btn hub-primary-action" type="button">➕ Novo Chamado</button>
+  </div>
+
+  <table class="table">
+    <thead>
+      <tr>
+        <th>Ticket</th>
+        <th>Gravidade</th>
+        <th>Descricao</th>
+        <th>Status</th>
+        <th>Acoes</th>
+      </tr>
+    </thead>
+    <tbody id="user-hub-tbody">
+      <tr><td colspan="5">Carregando...</td></tr>
+    </tbody>
+  </table>
+</section>

@@ -1,0 +1,75 @@
+<section data-route="admin-metrics" class="hidden">
+  <div class="dashboard-container dashboard-wrapper container-dashboard">
+    <div class="dashboard-header">
+      <div>
+        <p class="section-eyebrow">Painel administrativo</p>
+        <h2 class="dashboard-title">Metricas do Sistema</h2>
+        <p class="dashboard-subtitle">Visualize volume de chamados, severidade, distribuicao por usuario e desempenho da IA.</p>
+      </div>
+      <div class="admin-filter-chips period-filter" aria-label="Periodo de analise">
+        <button type="button" class="filter-button filter-btn active">Ultimos 30 dias</button>
+        <button type="button" class="filter-button filter-btn">Este mes</button>
+      </div>
+    </div>
+
+    <div class="admin-metrics metrics-grid section-space">
+      <div class="metric-card metric-total">
+        <div class="metric-content">
+          <h3 class="metric-label">Total de chamados</h3>
+          <div class="metric-value" id="totalTickets">0</div>
+          <div class="metric-growth">+0%</div>
+        </div>
+        <div class="metric-icon" aria-hidden="true">&#128202;</div>
+      </div>
+
+      <div class="metric-card metric-open">
+        <div class="metric-content">
+          <h3 class="metric-label">Chamados abertos</h3>
+          <div class="metric-value" id="openTickets">0</div>
+          <div class="metric-growth">+0%</div>
+        </div>
+        <div class="metric-icon" aria-hidden="true">&#128194;</div>
+      </div>
+
+      <div class="metric-card metric-done">
+        <div class="metric-content">
+          <h3 class="metric-label">Chamados concluidos</h3>
+          <div class="metric-value" id="closedTickets">0</div>
+          <div class="metric-growth">+0%</div>
+        </div>
+        <div class="metric-icon" aria-hidden="true">&#10003;</div>
+      </div>
+
+      <div class="metric-card metric-ai">
+        <div class="metric-content">
+          <h3 class="metric-label">Resolvidos pela IA</h3>
+          <div class="metric-value" id="totalImpressions">0</div>
+          <div class="metric-growth">+0%</div>
+        </div>
+        <div class="metric-icon" aria-hidden="true">&#129302;</div>
+      </div>
+    </div>
+
+    <div class="chart-grid charts-grid section-space">
+      <div class="chart-card">
+        <h3 class="chart-title">Chamados por usuario</h3>
+        <canvas id="ticketsChart"></canvas>
+      </div>
+
+      <div class="chart-card">
+        <h3 class="chart-title">Severidade</h3>
+        <canvas id="gravidadesChart"></canvas>
+      </div>
+
+      <div class="chart-card">
+        <h3 class="chart-title">Status dos chamados</h3>
+        <canvas id="statusChart"></canvas>
+      </div>
+
+      <div class="chart-card">
+        <h3 class="chart-title">IA vs Humano</h3>
+        <canvas id="iaChart"></canvas>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,65 @@
+<section data-route="tech-home" class="hidden">
+  <div class="hub-header">
+    <div>
+      <p class="section-eyebrow">Painel tecnico</p>
+      <h2>Chamados em Atendimento</h2>
+      <p class="section-copy">Priorize tickets, acompanhe usuarios e entre no chat rapidamente para concluir atendimentos.</p>
+    </div>
+  </div>
+
+  <div class="hub-metrics">
+    <article class="hub-metric-card metric-open-card">
+      <span class="hub-metric-icon" aria-hidden="true">📂</span>
+      <span class="hub-metric-label">Aguardando</span>
+      <strong id="tech-metric-open">0</strong>
+    </article>
+    <article class="hub-metric-card metric-progress-card">
+      <span class="hub-metric-icon" aria-hidden="true">💬</span>
+      <span class="hub-metric-label">Em Atendimento</span>
+      <strong id="tech-metric-progress">0</strong>
+    </article>
+    <article class="hub-metric-card metric-closed-card">
+      <span class="hub-metric-icon" aria-hidden="true">✅</span>
+      <span class="hub-metric-label">Concluidos</span>
+      <strong id="tech-metric-closed">0</strong>
+    </article>
+    <article class="hub-metric-card metric-critical-card">
+      <span class="hub-metric-icon" aria-hidden="true">⚠</span>
+      <span class="hub-metric-label">Prioridade Alta</span>
+      <strong id="tech-metric-critical">0</strong>
+    </article>
+  </div>
+
+  <div class="hub-toolbar">
+    <div class="hub-toolbar-left">
+      <div class="tabs">
+        <button class="tab active" data-tab="abertos">Abertos</button>
+        <button class="tab" data-tab="concluidos">Concluidos</button>
+      </div>
+
+      <label class="hub-search">
+        <span>Buscar chamado</span>
+        <div class="hub-search-input">
+          <span class="hub-search-icon" aria-hidden="true">🔎</span>
+          <input id="tech-ticket-search" type="search" placeholder="Buscar por ticket, usuario, descricao ou status">
+        </div>
+      </label>
+    </div>
+  </div>
+
+  <table class="table">
+    <thead>
+      <tr>
+        <th>Ticket</th>
+        <th>Usuario</th>
+        <th>Gravidade</th>
+        <th>Descricao</th>
+        <th>Status</th>
+        <th>Acoes</th>
+      </tr>
+    </thead>
+    <tbody id="tech-tbody">
+      <tr><td colspan="6">Carregando...</td></tr>
+    </tbody>
+  </table>
+</section>

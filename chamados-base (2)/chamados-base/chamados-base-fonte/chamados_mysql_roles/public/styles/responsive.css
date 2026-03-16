@@ -1,0 +1,185 @@
+@media (max-width: 1024px) {
+  .chart-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hub-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: 0 16px;
+    margin: 16px auto;
+  }
+
+  .topbar {
+    padding: 0 16px;
+  }
+
+  .dashboard-container {
+    padding: 20px;
+  }
+
+  .dashboard-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .admin-filter-chips {
+    width: 100%;
+  }
+
+  .admin-metrics {
+    grid-template-columns: 1fr;
+  }
+
+  .hub-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hub-search {
+    max-width: none;
+  }
+
+  .metric-card {
+    padding: 16px;
+  }
+
+  .metric-value {
+    font-size: 1.75rem;
+  }
+
+  .metric-icon {
+    width: 44px;
+    height: 44px;
+    font-size: 1.35rem;
+  }
+
+  .chat-msg {
+    max-width: min(350px, 85%);
+  }
+
+  .chatbox, #user-chatbox, #tech-chatbox {
+    height: 450px;
+    padding: 16px;
+  }
+
+  #user-chat-header, #tech-ticket-head {
+    margin: 0 0 16px 0;
+    padding: 14px 18px;
+  }
+
+  section[data-route] {
+    padding: 22px 18px;
+    border-radius: 20px;
+  }
+
+  section[data-route="login"] {
+    min-height: auto;
+    padding: 26px 20px;
+  }
+
+  .login-shell {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .login-intro {
+    padding-right: 0;
+    max-width: none;
+  }
+
+  .login-intro h1 {
+    font-size: clamp(2rem, 7vw, 3rem);
+  }
+}
+
+@media (max-width: 480px) {
+  .form {
+    grid-template-columns: 1fr;
+  }
+
+  .dashboard-container {
+    padding: 16px;
+    border-radius: 20px;
+  }
+
+  .filter-button {
+    flex: 1 1 auto;
+    text-align: center;
+  }
+
+  .metric-card {
+    flex-direction: column;
+    text-align: center;
+    gap: 12px;
+  }
+
+  .hub-metrics {
+    grid-template-columns: 1fr;
+  }
+
+  .metric-icon {
+    margin-left: 0;
+  }
+
+  .chat-msg {
+    max-width: min(280px, 90%);
+  }
+
+  .msg-content {
+    font-size: 0.88rem;
+    padding: 7px 11px;
+  }
+
+  .chatbox, #user-chatbox, #tech-chatbox {
+    height: 400px;
+    padding: 12px;
+  }
+
+  #user-chat-header, #tech-ticket-head {
+    padding: 12px 16px;
+    font-size: 1rem;
+  }
+
+  section[data-route="login"] {
+    margin-top: 20px;
+    padding: 24px 18px;
+  }
+
+  .login-form {
+    padding: 20px 16px;
+    border-radius: 22px;
+  }
+
+  .login-form input {
+    min-height: 54px;
+    border-radius: 14px;
+  }
+
+  .login-submit {
+    min-height: 54px;
+    border-radius: 14px;
+  }
+
+  .topbar .brand::after {
+    display: none;
+  }
+
+  #who {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

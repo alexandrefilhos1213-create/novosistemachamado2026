@@ -1,0 +1,14 @@
+node_modules/
+dist/
+build/
+.env
+*.log
+
+# Local app secrets
+**/.env
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

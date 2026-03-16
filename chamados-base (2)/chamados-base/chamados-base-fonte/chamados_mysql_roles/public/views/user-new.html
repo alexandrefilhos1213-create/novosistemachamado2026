@@ -1,0 +1,23 @@
+<section data-route="user-new" class="hidden">
+  <form id="ticket-form" class="form">
+    <label for="nome">Seu nome</label>
+    <input id="nome" type="text" placeholder="Seu nome" required>
+
+    <label for="gravidade">Gravidade</label>
+    <select id="gravidade" required>
+      <option value="" disabled selected>Selecione</option>
+      <option>Simples</option>
+      <option>Medio</option>
+      <option>Urgente</option>
+      <option>Gravissimo</option>
+    </select>
+
+    <label for="descricao">Descreva o problema</label>
+    <textarea id="descricao" required></textarea>
+
+    <div class="full" style="display: flex; gap: 8px;">
+      <button class="btn" type="submit">Abrir chamado</button>
+      <button id="user-new-back" class="btn" type="button">Voltar</button>
+    </div>
+  </form>
+</section>
