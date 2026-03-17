@@ -2,7 +2,10 @@ node_modules/
 dist/
 build/
 .env
+.env.local
+.env.*.local
 *.log
+coverage/
 
 # Local app secrets
 **/.env

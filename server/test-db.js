@@ -1,4 +1,4 @@
-import { query } from './db.js';
+import { query } from './src/config/db.js';
 
 async function main() {
   try {

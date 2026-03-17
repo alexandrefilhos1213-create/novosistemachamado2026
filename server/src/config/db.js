@@ -1,20 +1,18 @@
-import 'dotenv/config';
 import pg from 'pg';
+import { env } from './env.js';
 
 const { Pool } = pg;
 
 let pool = null;
 
 function createPool() {
-  const connectionString = process.env.DATABASE_URL;
-
-  if (!connectionString) {
-    throw new Error('DATABASE_URL nao configurada. Defina a string do Neon em server/.env.');
+  if (!env.databaseUrl) {
+    throw new Error('DATABASE_URL nao configurada. Defina a string do banco em server/.env.');
   }
 
   return new Pool({
-    connectionString,
-    ssl: process.env.PGSSLMODE === 'disable' ? false : { rejectUnauthorized: false }
+    connectionString: env.databaseUrl,
+    ssl: env.pgSslMode === 'disable' ? false : { rejectUnauthorized: false }
   });
 }
 
@@ -30,6 +28,5 @@ export function connectDB() {
 }
 
 export async function query(text, params = []) {
-  const db = connectDB();
-  return db.query(text, params);
+  return connectDB().query(text, params);
 }
