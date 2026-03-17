@@ -9,7 +9,7 @@ export const ROUTES = {
 };
 
 const STORAGE_KEYS = {
-  user: 'sessionUser'
+  session: 'sessionData'
 };
 
 const VIEW_FILES = [
@@ -25,6 +25,7 @@ const VIEW_FILES = [
 export const state = {
   user: null,
   role: null,
+  token: null,
   currentTicketId: null,
   messageTimer: null
 };
@@ -33,35 +34,36 @@ export function normalizeRole(role) {
   return (role || '').toString().trim().toLowerCase();
 }
 
-export function saveUserSession(user) {
-  if (user) {
-    localStorage.setItem(STORAGE_KEYS.user, JSON.stringify(user));
+export function saveUserSession(session) {
+  if (session?.user && session?.token) {
+    localStorage.setItem(STORAGE_KEYS.session, JSON.stringify(session));
   }
 }
 
 export function loadUserSession() {
-  const raw = localStorage.getItem(STORAGE_KEYS.user);
+  const raw = localStorage.getItem(STORAGE_KEYS.session);
   if (!raw) return null;
   try {
-    return JSON.parse(raw);
+    const session = JSON.parse(raw);
+    if (!session?.user || !session?.token) {
+      return null;
+    }
+    return session;
   } catch {
     return null;
   }
 }
 
 export function clearSession() {
-  localStorage.removeItem(STORAGE_KEYS.user);
+  localStorage.removeItem(STORAGE_KEYS.session);
 }
 
 export function authHeaders(withJson = true) {
   const headers = {};
   if (withJson) headers['Content-Type'] = 'application/json';
 
-  if (state.user) {
-    const userId = state.user.id ?? state.user.Id ?? state.user.userId;
-    const role = normalizeRole(state.role || state.user.role || state.user.Role);
-    if (userId) headers['x-user-id'] = String(userId);
-    if (role) headers['x-user-role'] = role;
+  if (state.token) {
+    headers.Authorization = `Bearer ${state.token}`;
   }
 
   return headers;

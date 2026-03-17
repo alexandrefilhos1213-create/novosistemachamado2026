@@ -35,6 +35,7 @@ async function request(method, path, body, withJson = true) {
       ok: parsed.ok,
       data: parsed.data,
       message: parsed.message,
+      status: response.status,
       error: parsed.ok ? null : (parsed.message || 'Erro na requisicao')
     };
   } catch (err) {

@@ -77,14 +77,15 @@ async function handleLogin(event) {
   }
 
   const res = await API.login(email, senha);
-  if (!res.ok || !res.data?.user) {
+  if (!res.ok || !res.data?.user || !res.data?.token) {
     showAlert(res.error || 'Nao foi possivel fazer login', 'error');
     return;
   }
 
   state.user = res.data.user;
   state.role = normalizeRole(res.data.user.role);
-  saveUserSession(res.data.user);
+  state.token = res.data.token;
+  saveUserSession({ user: res.data.user, token: res.data.token });
   updateUIAfterLogin();
 }
 
@@ -92,6 +93,7 @@ function handleLogout() {
   teardownChatPolling();
   state.user = null;
   state.role = null;
+  state.token = null;
   state.currentTicketId = null;
   clearSession();
   setRoute(ROUTES.login);
@@ -151,14 +153,15 @@ function bindTechEvents() {
 }
 
 function hydrateSession() {
-  const user = loadUserSession();
-  if (!user) {
+  const session = loadUserSession();
+  if (!session) {
     setRoute(ROUTES.login);
     return;
   }
 
-  state.user = user;
-  state.role = normalizeRole(user.role);
+  state.user = session.user;
+  state.role = normalizeRole(session.user.role);
+  state.token = session.token;
   updateUIAfterLogin();
 }
 

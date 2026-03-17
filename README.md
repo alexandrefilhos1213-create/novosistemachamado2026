@@ -56,6 +56,8 @@ Copie `.env.example` para `server/.env` e configure:
 - `DATABASE_URL`: string de conexao do PostgreSQL/Neon
 - `PGSSLMODE`: controle de SSL para conexao
 - `GEMINI_API_KEY`: chave da integracao com IA
+- `JWT_SECRET`: segredo usado para assinar tokens JWT
+- `JWT_EXPIRES_IN`: tempo de expiracao do token
 
 ## Endpoints principais
 

@@ -3,7 +3,6 @@ import {
   completeTicket,
   createTicket,
   findTicketById,
-  findTicketSummaryById,
   listTicketsByStatus,
   listUserActiveTickets,
   listUserCompletedTickets,
@@ -79,13 +78,8 @@ export async function getTicketDetails(ticketId, auth) {
 }
 
 export async function markTicketAsComplete(ticketId, auth) {
-  const id = parseTicketId(ticketId);
-  const ticketRes = await findTicketSummaryById(id);
-  if (!ticketRes.rows.length) {
-    throw new AppError(404, 'Chamado nao encontrado');
-  }
-
-  const ticket = ticketRes.rows[0];
+  const ticket = await getTicketDetails(ticketId, auth);
+  const id = ticket.id;
   const currentStatus = String(ticket.status || '').toLowerCase();
 
   if (auth.role === 'user' && ticket.user_id !== auth.id) {
@@ -100,46 +94,44 @@ export async function markTicketAsComplete(ticketId, auth) {
   return { msg: 'Chamado finalizado com sucesso' };
 }
 
-export function requestHelp(ticketId) {
-  parseTicketId(ticketId);
+export async function requestHelp(ticketId, auth) {
+  await getTicketDetails(ticketId, auth);
   throw new AppError(501, 'Ajuda presencial nao esta disponivel neste schema do banco.');
 }
 
-export async function getTicketMessages(ticketId) {
-  const id = parseTicketId(ticketId);
+export async function getTicketMessages(ticketId, auth) {
+  const ticket = await getTicketDetails(ticketId, auth);
+  const id = ticket.id;
   const result = await listMessagesByTicketId(id);
   return result.rows;
 }
 
 export async function postTicketMessage(ticketId, auth, payload) {
-  const id = parseTicketId(ticketId);
-  const { content, sender_role: senderRole } = payload ?? {};
+  const ticket = await getTicketDetails(ticketId, auth);
+  const id = ticket.id;
+  const { content } = payload ?? {};
 
   if (!content) {
     throw new AppError(400, 'Mensagem vazia');
   }
 
-  const finalRole = senderRole === 'IA' ? 'IA' : auth.role;
-  if (!['user', 'tech', 'IA'].includes(finalRole)) {
+  const finalRole = auth.role;
+  if (!['user', 'tech', 'admin'].includes(finalRole)) {
     throw new AppError(403, 'Funcao nao permitida');
   }
 
-  const senderId = finalRole === 'IA' ? env.iaUserId : auth.id;
+  const senderId = auth.id;
   await createMessage({ ticketId: id, senderId, senderRole: finalRole, content });
 }
 
-export async function chatWithIA(ticketId, pergunta) {
-  const id = parseTicketId(ticketId);
+export async function chatWithIA(ticketId, auth, pergunta) {
+  const ticket = await getTicketDetails(ticketId, auth);
+  const id = ticket.id;
   if (!pergunta) {
     throw new AppError(400, 'Pergunta vazia');
   }
 
-  const ticketRes = await findTicketSummaryById(id);
-  if (!ticketRes.rows.length) {
-    throw new AppError(404, 'Chamado nao encontrado');
-  }
-
-  const ticketStatus = String(ticketRes.rows[0].status || '').toLowerCase();
+  const ticketStatus = String(ticket.status || '').toLowerCase();
   if (ticketStatus === 'aguardando_tecnico' || ticketStatus === 'em_atendimento') {
     return { ok: false, msg: 'IA desativada - tecnico acionado.' };
   }
@@ -165,8 +157,9 @@ export async function chatWithIA(ticketId, pergunta) {
   return { resposta: respostaIA, chamadoCriado: precisaChamarTecnico };
 }
 
-export async function changeTicketStatus(ticketId, status) {
-  const id = parseTicketId(ticketId);
+export async function changeTicketStatus(ticketId, auth, status) {
+  const ticket = await getTicketDetails(ticketId, auth);
+  const id = ticket.id;
   if (!status) {
     throw new AppError(400, 'Parametros invalidos');
   }
